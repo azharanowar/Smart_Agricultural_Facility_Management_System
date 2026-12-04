@@ -1,0 +1,7 @@
+* text=auto
+*.ino text
+*.h   text
+*.cpp text
+*.sh  text eol=lf
+*.mp4 binary
+*.jpg binary

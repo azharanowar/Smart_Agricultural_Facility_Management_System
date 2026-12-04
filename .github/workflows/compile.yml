@@ -1,0 +1,22 @@
+# Checks on every push / pull request that the sketch still compiles for the Arduino Mega.
+name: Compile sketch
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:mega
+          sketch-paths: |
+            - SmartAgriFacility
+          libraries: |
+            - name: Keypad
+            - name: DHTStable
+            - name: LiquidCrystal
+            - name: Servo
